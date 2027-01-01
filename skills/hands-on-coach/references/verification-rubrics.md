@@ -10,9 +10,8 @@ Every milestone gate relies on **observable evidence**, never verbal reassurance
 Run these read-only checks **before** giving feedback (never edit the user's target solution files during verification):
 
 1. Inspect the actual changes: read modified files and/or run `git diff` (staged + unstaged).
-2. Run the narrowest relevant verification commands side-effect-free: build/compile, typecheck, linter, and unit/integration tests for the current step without writing cache, bytecode, or temp artifacts into user directories (e.g., use `python -B` or `PYTHONDONTWRITEBYTECODE=1`).
+2. Run the narrowest relevant verification commands: build/compile, typecheck, linter, and unit/integration tests for the current step.
 3. If the code runs in an environment you cannot execute (remote host, hardware, browser UI, external cloud), ask the user to paste the exact command output or screenshot evidence before passing the step.
-4. **Mid-session entry fallback:** If entering Phase 4 mid-session without a calibrated test mode from Phase 1, note missing automated tests as a brief non-blocking recommendation rather than a hard defect unless tests were explicitly requested.
 
 ### 2. 5-Point Engineering Checklist
 

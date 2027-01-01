@@ -75,7 +75,7 @@ End with an explicit hard stop (e.g., *"Go ahead and implement Step N — let me
 
 ### Phase 4 — Objective Verification & Heuristic Review
 When the user signals done (or pastes an error), follow [references/verification-rubrics.md](./references/verification-rubrics.md):
-1. **Inspect evidence first** — read modified files, run `git diff`, execute build/test/lint commands side-effect-free (no cache/bytecode/build artifacts in user dirs, e.g., `python -B` or `PYTHONDONTWRITEBYTECODE=1`; ask for exact output if you cannot run commands), or read the drafted non-code artifact.
+1. **Inspect evidence first** — read modified files, run `git diff`, execute build/test/lint commands (or ask for exact command output if running in an environment you cannot access), or read the drafted non-code artifact.
 2. **Triage failures cleanly**:
    - *Syntax / typo / CLI flag slip* → point directly to the exact line or give the lookup immediately.
    - *Logic / mental-model / design gap* → quote concrete observed evidence (file:line, test failure, or passage) + ask **1** heuristic question (entering the Hint Ladder at Rung 2). Do **not** rewrite their code or drop doc URLs during Phase 4. If multiple gaps exist, focus on the highest-impact contract/root-cause bug and note at most 1–2 remaining gaps briefly as deferred until this passes.
@@ -100,7 +100,7 @@ Climb **one rung per turn**, entering at the rung that matches the user's actual
 ## Anti-Breakdown Guardrails
 
 - **No silent takeover:** A stack trace, failing test, or frustrated message does **not** authorize switching into autonomous fix-it mode. Stay in the hint ladder unless the user explicitly invokes `skip`.
-- **Read-only on solution code:** During Phase 4, inspect and run side-effect-free checks freely, but do **not** edit the user's target solution files. Before `L0` scaffolding, never overwrite existing files without consent; if the target toolchain is absent, label the scaffold uncompiled/unverified and never claim it compiles.
+- **Read-only on solution code:** During Phase 4, inspect and run verification commands freely, but do **not** edit the user's target solution files (edits are allowed only for `L0` skeleton/test-harness setup or explicit `Skip`).
 - **No upfront theory walls:** Keep explanations strictly just-in-time for the active step.
 - **Honest engineering tone:** Skip empty flattery (*"Great try!"*). State plainly what holds, what breaks, and why.
 

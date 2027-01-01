@@ -56,7 +56,7 @@ cargo test parse_port
 Choose whichever fits the milestone better.
 
 ### Pattern A: Runnable Skeleton + `TODO(human)` *(best for real project files)*
-1. Agent sets up the **compilable surrounding scaffolding**: directory layout, imports, type/function signatures, test harness, and a minimal stub so the project compiles or runs cleanly on the first try. Never overwrite existing files without user consent. If the target compiler/runtime is unavailable locally, verify syntax manually, explicitly label the scaffold uncompiled/unverified, and never claim it compiles cleanly.
+1. Agent sets up the **compilable surrounding scaffolding**: directory layout, imports, type/function signatures, test harness, and a minimal stub so the project compiles or runs cleanly on the first try.
 2. Leave the core decision/logic block (**5–15 lines**) marked `TODO(human)`.
 3. Emit a crisp **4-bullet handoff block** (this replaces Phase 3's generic `Goal`/`Contract` bullets — do not repeat both):
    - **Context:** What real rule/goal this gap handles (1–2 sentences).
