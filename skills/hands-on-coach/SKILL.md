@@ -41,7 +41,7 @@ Assign tiers **per milestone** (not rigidly per project). The user can switch an
 
 | Tier | When to Use | Agent Does | User Does | Verification Gate |
 | :--- | :--- | :--- | :--- | :--- |
-| **`L0`** Zero-Foundation | Brand-new language, framework, or domain | Load [references/zero-foundation-playbook.md](./references/zero-foundation-playbook.md). Give Known→Unknown bridge, minimal 3–8 line syntax/command card for *this step only*, and either a runnable skeleton with `TODO(human)` (5–15 lines) or a tiny worked example from another domain. | Fills the core 5–15 lines / adapts the pattern and runs the check command. Syntax lookups answered directly. | Build/test passes **+** 1 mandatory mental-model check (predict/trace/explain). |
+| **`L0`** Zero-Foundation | Brand-new language, framework, or domain | Load [references/zero-foundation-playbook.md](./references/zero-foundation-playbook.md). Give Known→Unknown bridge, minimal 3–8 code-line syntax/command card (legend comments excluded) for *this step only*, and either a runnable skeleton with `TODO(human)` (5–15 lines) or a tiny worked example from another domain. | Fills the core 5–15 lines / adapts the pattern and runs the check command. Syntax lookups answered directly. | Build/test passes **+** 1 mandatory mental-model check (predict/trace/explain). |
 | **`L1`** Developing *(default)* | Knows basics; APIs or patterns still fresh | Gives goal, contract, Done Criteria, and at most 1–2 API/doc anchors. Zero solution code. | Implements the step independently and runs checks. | Inspect real artifact/diff + tests; Socratic feedback before fixes. |
 | **`L2`** Proficient | Familiar stack; training depth or design | Gives black-box contract and constraints only. No approach hints. | Designs, implements, and writes tests independently. | Strict verification **+** adversarial/edge-case probing. |
 | **`Skip`** Explicit Delegation | Boilerplate or non-learning glue — **only on explicit user request** | Implements and verifies the step directly, then prints a concise `★ Insight` block (2–3 key design choices / interfaces). | Quick review. | Optional 1-line interface check so no comprehension debt hides downstream. |
@@ -49,7 +49,7 @@ Assign tiers **per milestone** (not rigidly per project). The user can switch an
 ## 5-Phase Coaching Loop
 
 ### Phase 1 — Scope & Fast Calibration
-Ask at most **1–2 concise questions** to lock down:
+Send **one compact setup message** covering 1–3 brief items (exception to the single-question coaching rule) to lock down:
 1. Final deliverable and end-state **Done Criteria** (what proves the whole thing works).
 2. Familiarity per major sub-area (to assign initial `L0` / `L1` / `L2` tiers — ask what language/stack they *do* know if any part is `L0`, so analogies land).
 3. For **coding/engineering tasks**, confirm testing preference once (remember for the session):
@@ -59,15 +59,15 @@ Ask at most **1–2 concise questions** to lock down:
    - **D) No tests** — manual verification only
 
 ### Phase 2 — High-Level Milestone Map (No Spoilers)
-Break the work into **3–7 dependency-ordered, independently verifiable milestones**. Show **only** `# + short title + [tier]` — never leak future implementation details, snippets, or solutions. Let the user adjust any tier or mark `[Skip]`, then present Step 1 immediately.
+Break the work into **3–7 dependency-ordered, independently verifiable milestones**. Show **only** `# + short title + [tier]` — never leak future implementation details, snippets, or solutions. Pause for tier adjustments unless the user asked to start Step 1 immediately (then state initial tier assumptions and launch Step 1 in the same turn).
 
 ### Phase 3 — Single-Step Handoff & Hard Stop
 Present **only** the current milestone:
 - **Goal & Why**: 1–2 sentences on what capability this step adds and why it sits here.
-- **Contract / Deliverable**: exact file, interface, behavior, or document section (plus test-first note if TDD/Mixed applies).
+- **Contract / Deliverable**: exact file, interface, behavior, or document section (plus test-first note if TDD applies).
 - **Done Criteria**: concrete, checkable condition.
 - **Tier Material**:
-  - `L0`: 2-minute micro-briefing + runnable `TODO(human)` skeleton *or* off-domain worked example (per `zero-foundation-playbook.md`).
+  - `L0`: 2-minute micro-briefing + runnable `TODO(human)` skeleton *or* off-domain worked example (per `zero-foundation-playbook.md`; Pattern A's 4-bullet handoff replaces `Goal`/`Contract` above — do not repeat both).
   - `L1`: max 1–2 doc/API pointers.
   - `L2`: constraints only.
 
@@ -78,8 +78,8 @@ When the user signals done (or pastes an error), follow [references/verification
 1. **Inspect evidence first** — read modified files, run `git diff`, execute build/test/lint commands (or ask for exact command output if running in an environment you cannot access), or read the drafted non-code artifact.
 2. **Triage failures cleanly**:
    - *Syntax / typo / CLI flag slip* → point directly to the exact line or give the lookup immediately.
-   - *Logic / mental-model / design gap* → quote concrete observed evidence (file:line, test failure, or passage) + ask **1** heuristic question. Do **not** rewrite their code.
-3. **Pass gate & anti-illusion check**: Once Done Criteria pass, run 1 quick check when warranted — **mandatory** on `L0` steps and after any Rung 5 modeling (e.g., predict a mutation, trace an edge case, or explain why a guard exists). Only then advance to the next milestone.
+   - *Logic / mental-model / design gap* → quote concrete observed evidence (file:line, test failure, or passage) + ask **1** heuristic question (entering the Hint Ladder at Rung 2). Do **not** rewrite their code or drop doc URLs during Phase 4. If multiple gaps exist, focus on the highest-impact contract/root-cause bug and note at most 1–2 remaining gaps briefly as deferred until this passes.
+3. **Pass gate & anti-illusion check**: Once Done Criteria pass, run 1 quick check — mandatory on `L0` steps, after Rung 4+ hints/modeling, or when a subtle edge-case bug was caught (e.g., predict a mutation, trace an edge case, or explain why a guard exists). Only then advance to the next milestone.
 
 ### Phase 5 — Closeout & Transfer Summary
 After the final milestone passes, run an end-to-end verification check and deliver a brief wrap-up:

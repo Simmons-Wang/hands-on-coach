@@ -26,7 +26,7 @@ Map only the concepts appearing in *this* step from a language/tool the user alr
 | `try / except` | `Result<T, E>` + `?` | Errors are return values, not thrown exceptions |
 | `for x in items` | `for x in &items` | `&` borrows items so you can keep using `items` later |
 
-### B. Minimal Syntax Anatomy Card (3–8 lines)
+### B. Minimal Syntax Anatomy Card (3–8 code lines; legend comments excluded)
 Show **shape and token meanings**, not the solution to the current step. Keep comment legends under 76 chars per line so every unfamiliar token is decoded on first sight:
 
 ```rust
@@ -58,11 +58,11 @@ Choose whichever fits the milestone better.
 ### Pattern A: Runnable Skeleton + `TODO(human)` *(best for real project files)*
 1. Agent sets up the **compilable surrounding scaffolding**: directory layout, imports, type/function signatures, test harness, and a minimal stub so the project compiles or runs cleanly on the first try.
 2. Leave the core decision/logic block (**5–15 lines**) marked `TODO(human)`.
-3. Emit a crisp **4-bullet handoff block**:
+3. Emit a crisp **4-bullet handoff block** (this replaces Phase 3's generic `Goal`/`Contract` bullets — do not repeat both):
    - **Context:** What real rule/goal this gap handles (1–2 sentences).
    - **Location:** Exact file path and line range of `TODO(human)`.
    - **Contract:** Inputs, expected output, and side effects.
-   - **Edge Cases to Weigh:** 1–2 concrete boundary inputs to watch.
+   - **Edge Cases to Weigh:** 1–2 concrete boundary inputs to watch (name inputs only — do not telegraph the exact guard syntax).
 4. Hard stop — wait for the user to write the `TODO(human)` block and run the feedback command.
 
 ### Pattern B: Worked Example → Faded Practice *(best for an entirely new idiom or paradigm)*

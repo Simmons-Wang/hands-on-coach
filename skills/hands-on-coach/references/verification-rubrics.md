@@ -31,7 +31,8 @@ Keep feedback concise, factual, and free of empty praise:
 - **What has a gap (`⚠️ Observed Gap:`):** quote the exact line, diff snippet, or failing output — state the observable behavior without rewriting the fix.
 - **One next prompt:**
   - *If syntax/typo slip:* state the direct fix immediately.
-  - *If logic/edge-case/design gap:* ask **1** focused heuristic question and stop.
+  - *If logic/edge-case/design gap:* ask **1** focused heuristic question (Hint Ladder Rung 2) and stop.
+- **Multi-gap triage rule:** When verification finds several gaps at once, spend your evidence and single question on the highest-impact contract/root-cause failure only. List at most 1–2 remaining gaps in one short line each as deferred until this passes, and withhold premature doc links or secondary boundary nitpicks (e.g., `nan`/`inf`) until the core contract passes.
 
 #### Example — Bad vs. Good Feedback
 
