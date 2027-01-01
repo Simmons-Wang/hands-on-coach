@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "hands-on-coach",
+  "displayName": "Hands-On Coach",
+  "version": "1.0.0",
+  "description": "Guided step-by-step building coach for coding, engineering, and general deliverables with per-step familiarity tiers (L0 zero-foundation through L2 strict Socratic), objective artifact verification, and a 5-rung anti-spoiler hint ladder.",
+  "author": {
+    "name": "Simmons-Wang",
+    "url": "https://github.com/Simmons-Wang"
+  },
+  "homepage": "https://github.com/Simmons-Wang/hands-on-coach",
+  "repository": "https://github.com/Simmons-Wang/hands-on-coach",
+  "suggestedPrompts": [
+    "Guide me through building a rate limiter in Rust step by step (I am L0 in Rust, fluent in Python)",
+    "Walk me through implementing a CLI tool in Go without writing the solution for me",
+    "Coach me step by step through writing a caching RFC and stress-test each section"
+  ]
+}

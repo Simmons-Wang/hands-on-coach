@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "hands-on-coach",
+  "description": "Guided step-by-step building coach agent skill (L0 zero-foundation through L2 strict Socratic).",
+  "owner": {
+    "name": "Simmons-Wang"
+  },
+  "plugins": [
+    {
+      "name": "hands-on-coach",
+      "description": "Guided step-by-step building coach for coding, engineering, and general deliverables with adaptive L0-L2 scaffolding, objective artifact verification, and a 5-rung anti-spoiler hint ladder.",
+      "source": "./"
+    }
+  ]
+}

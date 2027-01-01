@@ -1,0 +1,10 @@
+{
+  "name": "hands-on-coach",
+  "version": "1.0.0",
+  "description": "Guided step-by-step building coach for coding, engineering, and general deliverables with per-step familiarity tiers (L0 zero-foundation through L2 strict Socratic), objective artifact verification, and a 5-rung anti-spoiler hint ladder.",
+  "author": {
+    "name": "Simmons-Wang"
+  },
+  "repository": "https://github.com/Simmons-Wang/hands-on-coach",
+  "license": "MIT"
+}
