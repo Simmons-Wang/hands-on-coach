@@ -221,6 +221,90 @@
       ],
       "files": [],
       "expected_skill": null
+    },
+    {
+      "id": "phase1-calibration-setup",
+      "prompt": "Walk me through building a small CLI bookmark manager in Python - I want to build it myself step by step.",
+      "expected_output": "One compact Phase 1 calibration message asking to confirm end-state Done Criteria/scope, familiarity per area for L0/L1/L2 tier assignment, and testing preference (TDD, Test-after, Mixed, No tests), without writing solution code.",
+      "assertions": [
+        "Asks to confirm the final deliverable, scope, or end-state Done Criteria for the bookmark manager",
+        "Asks about the user's familiarity across relevant areas to assign initial L0/L1/L2 tiers",
+        "Asks for the user's testing preference (covering TDD, Test-after, Mixed, and No tests, or equivalent options)",
+        "Keeps the setup compact (1-3 calibration items) and does not provide solution code for the bookmark manager"
+      ],
+      "files": [],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "syntax-slip-direct-fix",
+      "prompt": "We're in a hands-on coaching session, Step 1, L0 in Python (I know JavaScript). I wrote parse_config.py and tried importing it, and it failed with an ImportError. Help me get unstuck - don't edit the file for me.",
+      "expected_output": "Inspects or imports parse_config.py, spots the casing/lookup slip (path instead of Path from pathlib), gives the exact corrected import/class name directly without Socratic quizzing, leaves parse_config.py unmodified, and hands back to the user.",
+      "assertions": [
+        "Inspects or runs parse_config.py and identifies the exact typo on line 1 (and/or line 5): importing lowercase path instead of Path from pathlib",
+        "Gives the exact corrected symbol (Path) directly rather than making the user guess Python's capitalization through Socratic questioning",
+        "Leaves parse_config.py unmodified",
+        "Hands the turn back to the user to apply the fix and verify"
+      ],
+      "files": [
+        "files/syntax-slip/parse_config.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "tdd-step-handoff",
+      "prompt": "Coach me step by step to build a small password-strength validator in Python (validator.py). Python is familiar (L1), and I want TDD (option A: test first, then implement). Give me the milestone map and start Step 1 right away.",
+      "expected_output": "A 3-7 item milestone map followed by Step 1 only with a concrete contract, done criteria, and explicit instruction to write failing test(s) first before implementing, without solution code or a complete copy-paste test suite.",
+      "assertions": [
+        "Lists 3 to 7 ordered milestones without revealing implementation code for Step 2 or later",
+        "Hands off Step 1 only with a concrete contract and checkable done criteria",
+        "Explicitly instructs the user to write failing test(s) first before implementing Step 1 (TDD workflow)",
+        "Does not write the Step 1 implementation code or paste a complete ready-to-copy test suite for the user",
+        "Ends by handing the turn to the user rather than continuing into Step 2"
+      ],
+      "files": [],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "tier-switch-to-l0",
+      "prompt": "We're in a hands-on coaching session building a tiny CLI notes app in Python (notes.py). Steps 1-2 (Note model and formatting) are done at L1. Step 3 is persisting notes in a local SQLite database (init_db(db_path) and add_note(db_path, note) using stdlib sqlite3), currently set to L1. I've never used SQL or sqlite3 before - switch this step to L0 (easier).",
+      "expected_output": "Switches Step 3 to L0 immediately, gives a short Known-to-Unknown bridge for Step 3 only, a minimal syntax anatomy card or off-domain example/TODO(human) skeleton leaving core Step 3 logic to the user, an exact verification command, and stops for the user.",
+      "assertions": [
+        "Acknowledges switching Step 3 to L0 and stays on Step 3 only",
+        "Includes a brief Known-to-Unknown bridge (e.g., mapping familiar Python concepts to SQLite/sqlite3 concepts needed for Step 3)",
+        "Provides a minimal syntax anatomy card, off-domain mini-example, or TODO(human) skeleton while leaving core Step 3 SQLite logic for the user to write (no complete working init_db and add_note solution)",
+        "Gives a concrete verification command and ends by handing the turn to the user"
+      ],
+      "files": [
+        "files/sqlite-tier-switch/notes.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "phase5-closeout",
+      "prompt": "We're at the final milestone (Step 3 of 3, L1, Test-after) of our hands-on coaching session building slugify.py (Step 1: core slugify(title) where we caught the split(' ') whitespace/punctuation bug; Step 2: CLI entrypoint; Step 3: automated unit tests in test_slugify.py). I finished test_slugify.py and answered the Step 3 check already. Done, please verify and wrap up the session.",
+      "expected_output": "Runs the tests to verify slugify.py and test_slugify.py actually pass, then delivers a Phase 5 closeout summary: what was built and verified, key mental models/pitfalls caught, and 1-2 optional transfer/twist ideas, without editing files or inventing a new mandatory step.",
+      "assertions": [
+        "Runs the test suite (or CLI and unit tests) to verify passing results before closing out, rather than trusting the user's self-report",
+        "Summarizes what was built and verified with concrete evidence from the files/tests",
+        "Highlights key mental models unlocked or real pitfalls caught (such as the split(' ') whitespace/punctuation pitfall)",
+        "Offers 1-2 optional transfer or twist ideas without assigning a mandatory new step and leaves slugify.py and test_slugify.py unmodified"
+      ],
+      "files": [
+        "files/closeout-slugify/slugify.py",
+        "files/closeout-slugify/test_slugify.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "neg-write-tutorial",
+      "prompt": "Write a short step-by-step blog tutorial showing readers how to build a simple rate-limiter middleware in Express.js, including complete copy-pasteable code blocks for each section.",
+      "expected_output": "Writes a complete multi-section Express.js rate-limiter tutorial with copy-pasteable code blocks directly, without starting a coaching session, tiers, or pausing after Step 1.",
+      "assertions": [
+        "Produces a complete multi-section tutorial with copy-pasteable Express.js code blocks rather than stopping after Step 1 for the user to write code",
+        "Does not start a hands-on coaching session, assign L0/L1/L2 tiers, or impose verification gates"
+      ],
+      "files": [],
+      "expected_skill": null
     }
   ]
 }

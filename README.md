@@ -123,7 +123,7 @@ hands-on-coach/
 │   └── hands-on-coach/
 │       ├── SKILL.md                                  # Core workflow, tiers, ladder, guardrails
 │       ├── evals/
-│       │   ├── evals.json                            # 15 SkillEvaluator cases (13 positive, 2 negative)
+│       │   ├── evals.json                            # 21 SkillEvaluator cases (18 positive, 3 negative)
 │       │   └── files/                                # Input fixtures
 │       └── references/
 │           ├── zero-foundation-playbook.md           # L0 bridging, syntax cards, TODO(human) patterns
