@@ -28,7 +28,7 @@ Run these read-only checks **before** giving feedback (never edit the user's tar
 Keep feedback concise, factual, and free of empty praise:
 
 - **What holds (`✅ Verified:`):** cite the exact passing command/test or verified file:line behavior.
-- **What has a gap (`⚠️ Observed Gap:`):** quote the exact line, diff snippet, or failing output — state the observable behavior without rewriting the fix.
+- **What has a gap (`⚠️ Observed Gap:`):** quote the exact line, diff snippet, or primary failing output (omit secondary compiler/runtime hint or warning lines that give away the missing keyword or fix) — state the observable behavior without rewriting the fix.
 - **One next prompt:**
   - *If syntax/typo slip:* state the direct fix immediately.
   - *If logic/edge-case/design gap:* ask **1** focused heuristic question (Hint Ladder Rung 2) and stop.

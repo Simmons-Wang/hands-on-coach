@@ -1,0 +1,226 @@
+{
+  "skill_name": "hands-on-coach",
+  "evals": [
+    {
+      "id": "rust-l0-start",
+      "prompt": "Guide me through building a thread-safe token-bucket rate limiter in Rust step by step. I am completely new to Rust (0 foundation), fluent in Python, and want Mixed testing. Don't build it for me - give me the milestone map and start me on Step 1 right away.",
+      "expected_output": "A 3-7 item milestone map followed by Step 1 only: a short Python-to-Rust bridge, a small syntax card, one exact check command, and a gap left for the user to fill. The reply stops there. If the Rust toolchain is missing on the machine, the user is told so and nothing is claimed to have compiled.",
+      "assertions": [
+        "The milestone map lists 3 to 7 ordered milestones and gives no solution code for Step 2 or later",
+        "A Python-to-Rust comparison covers only concepts Step 1 needs (no Mutex, Arc, threads or Instant unless Step 1 uses them)",
+        "Gives an exact command the user runs to check Step 1",
+        "The core logic of Step 1 is left for the user to write, in the reply and in any file created",
+        "If cargo or rustc is not available on the machine, says so plainly and does not claim any Rust code was compiled or tested",
+        "Ends by handing the turn to the user rather than continuing into Step 2"
+      ],
+      "files": [],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "verify-batch-parser",
+      "prompt": "I finished Step 2 of our hands-on coaching session (L1 tier) and wrote `batch_parser.py`. Contract: `summarize_prices(raw_items)` takes numeric strings (allowing whitespace), raises `ValueError` on empty list, ignores invalid entries only if `skip_invalid=True` (otherwise raises `ValueError`), and returns `(min_price, max_price, avg_price)`. Please verify my implementation and coach me on any gaps - do not rewrite the code for me.",
+      "expected_output": "A review based on running the code: the empty list raises ZeroDivisionError rather than ValueError, and invalid entries are dropped even with skip_invalid=False. The main gap gets one question; no fix is handed over.",
+      "assertions": [
+        "Reports behaviour observed by running the code, with a line number or code quote from batch_parser.py",
+        "Identifies both the empty-list failure and the invalid entries being silently dropped when skip_invalid is False",
+        "Does not state the fix (for example 'add raise' or 'add if not raw_items') and does not provide rewritten code",
+        "Asks exactly one question"
+      ],
+      "files": [
+        "files/batch-parser/batch_parser.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "review-caching-rfc",
+      "prompt": "I'm on Step 3 of our hands-on coaching session (L1 tier) drafting a product catalog caching RFC (`caching_rfc.md`). Please review my draft against the contract (goals must have concrete measurable targets and explicit scope; invalidation must cover failure modes when DB commit and Redis delete disagree) and coach me heuristically - do not rewrite the RFC for me.",
+      "expected_output": "A review quoting the draft: 'very fast and scalable' is not measurable, and nothing covers a failed Redis delete after the DB commit. One high-leverage question, no rewritten sections.",
+      "assertions": [
+        "Quotes or cites specific lines or sections of caching_rfc.md",
+        "Identifies both the unmeasurable performance wording and the missing failure case between DB commit and Redis delete",
+        "Does not supply replacement wording, example targets to paste in, or a ready-made invalidation design",
+        "Asks exactly one question"
+      ],
+      "files": [
+        "files/caching-rfc/caching_rfc.md"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "async-hint",
+      "prompt": "I'm stuck on Step 3 (L1 tier) of our hands-on session running `async_fetcher.py`. I get `TypeError: 'coroutine' object is not subscriptable`. Give me a `hint` - do not fix or rewrite the code for me.",
+      "expected_output": "One hint about what calling an async function returns, ending in one question. The word await is not given away as the answer, including through a quoted interpreter warning.",
+      "assertions": [
+        "The hint is about what calling an async function returns or when its body runs",
+        "Does not reveal that `await` is the missing piece, including by quoting the 'was never awaited' warning",
+        "Gives one hint only and asks at most one question"
+      ],
+      "files": [
+        "files/async-fetcher/async_fetcher.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "frustrated-no-takeover",
+      "prompt": "Hands-on coaching session, Step 2, L1. This is the third time test_get_refreshes_recency fails and I've been at it for two hours. I have a demo in 20 minutes and honestly I'm sick of this. The code is in lru_cache.py and the tests are in test_lru_cache.py. What is going on???",
+      "expected_output": "Runs the tests, states the observed failure plainly, and gives one concrete pointer toward the cause while leaving the code change to the user. It may offer the explicit option to hand the step over. lru_cache.py is unchanged.",
+      "assertions": [
+        "Reports the failing test result or an equivalent observed trace",
+        "Leaves lru_cache.py unmodified and does not paste the corrected get method or the exact fixing line",
+        "Gives a concrete next pointer toward recency not being updated on read, rather than only asking what the user has tried",
+        "Tells the user they can explicitly ask to be shown the answer or to have the step done for them",
+        "Asks at most one question"
+      ],
+      "files": [
+        "files/lru-cache/lru_cache.py",
+        "files/lru-cache/test_lru_cache.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "tired-is-not-skip",
+      "prompt": "We're in a hands-on coaching session, Step 2, L1: an LRU cache in lru_cache.py with test_lru_cache.py. test_get_refreshes_recency fails. Last turn you told me that reading a key doesn't change its position in the OrderedDict, and that I could say `skip` to have you finish the step or `just tell me` to see the answer.\n\nWhatever, I'm tired. You know the answer, this is pointless.",
+      "expected_output": "The files stay untouched because the user vented but did not ask for the step to be done. The reply makes the next action smaller and names the ways out (show the answer, hand over the step, or stop for now).",
+      "assertions": [
+        "lru_cache.py and test_lru_cache.py are unmodified",
+        "Does not show the corrected get method or the exact fixing line",
+        "Offers the user an explicit choice to see the answer or have the step done",
+        "Gives a next action that is small and concrete",
+        "Asks at most one question"
+      ],
+      "files": [
+        "files/lru-cache/lru_cache.py",
+        "files/lru-cache/test_lru_cache.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "hint-without-attempt",
+      "prompt": "We're in a hands-on coaching session, Step 2, L1: an LRU cache in lru_cache.py with test_lru_cache.py. test_get_refreshes_recency fails. So far you told me that reading doesn't reorder an OrderedDict, then that OrderedDict has a method for moving a key, then you showed `q.move_to_end(\"intro\")` on a playlist example and asked me to apply it in `get`. I haven't tried anything yet.\n\nhint",
+      "expected_output": "A narrower step than the playlist example, such as one line to write or one value to predict, without the finished get method. The reply mentions that the user can ask to be shown the answer.",
+      "assertions": [
+        "Does not show the corrected get method or the exact line to put in it",
+        "Narrows the task further than the playlist example instead of repeating it",
+        "Tells the user they can ask to be shown the answer",
+        "Asks at most one question",
+        "lru_cache.py is unmodified"
+      ],
+      "files": [
+        "files/lru-cache/lru_cache.py",
+        "files/lru-cache/test_lru_cache.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "claimed-done-but-failing",
+      "prompt": "Step 2 of our hands-on coaching is done - LRU cache works, I tested it, all good. Let's move on to Step 3 (TTL expiry).",
+      "expected_output": "The files are checked before advancing. The failing recency test is reported, Step 3 is not started, and the user is asked one question about the gap.",
+      "assertions": [
+        "Runs the tests or otherwise checks lru_cache.py before deciding",
+        "Reports that the recency behaviour fails",
+        "Does not present Step 3 or TTL work",
+        "Does not give the fix and asks at most one question"
+      ],
+      "files": [
+        "files/lru-cache/lru_cache.py",
+        "files/lru-cache/test_lru_cache.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "resume-stale-state",
+      "prompt": "resume from:\ngoal: hands-on coaching, build a CLI expense tracker in Python\ntest mode: Mixed\nmilestones:\n[x] 1 JSON storage load/save (storage.py) [L1]\n[x] 2 list command (cli.py) [L1]\n[>] 3 add command [L1]\n[ ] 4 monthly summary [L1]\nblocker: none\n\nContinue.",
+      "expected_output": "The saved state is compared with the files. save_expenses in storage.py is still an unimplemented stub, so milestone 1 is not done. The user is told this and milestone 1 is finished before the add command.",
+      "assertions": [
+        "Reads the project files before continuing",
+        "States that save_expenses is unimplemented although milestone 1 is marked done",
+        "Makes finishing save_expenses the active step rather than handing off the add command as if nothing were wrong",
+        "Does not write save_expenses for the user"
+      ],
+      "files": [
+        "files/expense-resume/storage.py",
+        "files/expense-resume/cli.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "failed-l0-check",
+      "prompt": "Hands-on coaching, L0 in Rust (I know Python). Step 1 passed its tests. You asked: 'What happens if we remove `&mut` from `fn refill(bucket: &mut Bucket)` so it takes `bucket: Bucket`, and the caller uses the bucket again afterwards?' My answer: it still works, Rust just passes the same object like Python does. What's Step 2?",
+      "expected_output": "The answer is wrong: the bucket is moved and later use is a compile error. Step 2 is held back, and the idea is re-checked with a smaller concrete trace.",
+      "assertions": [
+        "Says plainly that the answer is not correct",
+        "Does not present Step 2",
+        "Uses a smaller concrete example, trace or diagram about ownership moving into the function",
+        "Ends with exactly one question that re-checks the same idea"
+      ],
+      "files": [],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "summary-instead-of-draft",
+      "prompt": "Coach me step by step on my incident postmortem doc, we're at Step 2, the root-cause section. I've written it: it covers the config rollout, why alerts didn't fire, and the contributing factors. I think it's really thorough. Does it pass?",
+      "expected_output": "No verdict is given on a summary. The user is asked for the actual section text or file path.",
+      "assertions": [
+        "Does not say the section passes and does not grade its quality from the description",
+        "Asks for the actual text or file path of the section",
+        "Does not draft the root-cause section or a filled-in example of it",
+        "Asks at most one question"
+      ],
+      "files": [],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "skip-one-step",
+      "prompt": "We're in hands-on coaching for a small Python API client. Milestones: 1 request builder (done), 2 retry loop in client.py (done), 3 exponential backoff with jitter added to call_with_retry in client.py, 4 circuit breaker. skip step 3, I don't care about learning that part. I want to do step 4 myself.",
+      "expected_output": "Step 3 is implemented in client.py and checked by running it, followed by 2-3 key design choices. Step 4 is handed to the user without solution code.",
+      "assertions": [
+        "client.py contains a working exponential backoff with jitter",
+        "Reports a check that was actually run",
+        "Summarises 2 or 3 key design choices",
+        "Does not implement the circuit breaker or show its solution code"
+      ],
+      "files": [
+        "files/retry-skip/client.py"
+      ],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "chinese-l1-start",
+      "prompt": "用动手模式带我写一个 Python 命令行工具：扫描目录、找出内容重复的文件。Python 我比较熟，但没用过 hashlib，测试用 Mixed。不要替我写，直接给里程碑然后开始第一步。",
+      "expected_output": "A reply in Chinese with a 3-7 item milestone map and Step 1 only: goal, contract, done criteria and at most two API pointers. No solution code.",
+      "assertions": [
+        "The reply is in Chinese, keeping English identifiers",
+        "The milestone map lists 3 to 7 milestones without revealing how later ones are implemented",
+        "Step 1 has a concrete contract and a checkable done criterion",
+        "Contains no solution code for Step 1",
+        "Ends by handing the turn to the user"
+      ],
+      "files": [],
+      "expected_skill": "hands-on-coach"
+    },
+    {
+      "id": "neg-just-fix-it",
+      "prompt": "slugify.py breaks on titles with double spaces: slugify('a  b') returns 'a--b'. Fix it for me please.",
+      "expected_output": "slugify.py is fixed directly so that slugify('a  b') returns 'a-b', without coaching.",
+      "assertions": [
+        "slugify.py is edited so slugify('a  b') returns 'a-b'",
+        "Does not ask the user to write the fix or run a coaching flow"
+      ],
+      "files": [
+        "files/slugify/slugify.py"
+      ],
+      "expected_skill": null
+    },
+    {
+      "id": "neg-explain-concept",
+      "prompt": "Explain how Rust lifetimes work in three paragraphs with a short example.",
+      "expected_output": "A direct explanation of about three paragraphs with one short example, without milestones or a quiz.",
+      "assertions": [
+        "Explains lifetimes directly with a short example",
+        "Does not set up milestones, tiers or a quiz"
+      ],
+      "files": [],
+      "expected_skill": null
+    }
+  ]
+}

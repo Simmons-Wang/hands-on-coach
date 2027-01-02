@@ -37,7 +37,7 @@ Tiers are assigned **per milestone**, not rigidly per project, and can be switch
 2. **Notional Machine / Foundation** - Probe the underlying runtime or conceptual model.
 3. **Direction / Strategy** - Approach, data structure, or API category (no code).
 4. **Constrained Scaffold / Syntax Card** - 3-6 lines of pseudocode or an off-domain mini-example.
-5. **Controlled Model + Mandatory Twist** - After genuine effort (or explicit `just tell me`), demonstrate the stuck sub-part, then immediately assign a small twist modification or own-words trace.
+5. **Controlled Model + Mandatory Twist** - On `just tell me`, or when your attempt at the Rung 4 scaffold still fails, demonstrate the stuck sub-part, then immediately assign a small twist modification or own-words trace.
 
 ### 4. Session Control Commands
 
@@ -45,14 +45,14 @@ Equivalent natural-language phrases in your active language also work.
 
 | Command | Effect |
 | :--- | :--- |
-| `hint` | Climb one rung on the hint ladder for the current blocker |
+| `hint` | Climb one rung for the current blocker, up to Rung 4 |
 | `L0` / `L1` / `L2` / `easier` / `harder` | Switch the familiarity tier for the active step |
-| `skip` | Delegate the current step with a brief `Insight` summary |
+| `skip` | Delegate the current step with a brief `Insight` summary (only when you ask for it; being tired or stuck does not count) |
 | `explain <X>` | Direct concept explanation (no quiz), then resume the step |
 | `progress` | Render ASCII milestone checklist with tiers and status |
 | `just tell me` | Jump to Rung 5 for the current blocker, followed by a small twist |
 | `save state` | Emit a compact resumable state block |
-| `resume from:` | Restore a saved state block and continue |
+| `resume from:` | Check a saved state block against your files, then continue from the first unfinished step |
 
 ---
 
@@ -122,12 +122,27 @@ hands-on-coach/
 ├── skills/
 │   └── hands-on-coach/
 │       ├── SKILL.md                                  # Core workflow, tiers, ladder, guardrails
+│       ├── evals/
+│       │   ├── evals.json                            # 15 SkillEvaluator cases (13 positive, 2 negative)
+│       │   └── files/                                # Input fixtures
 │       └── references/
 │           ├── zero-foundation-playbook.md           # L0 bridging, syntax cards, TODO(human) patterns
 │           └── verification-rubrics.md               # Track A (code/eng) + Track B (general) rubrics
 ├── .gitignore
 ├── LICENSE
 └── README.md
+```
+
+---
+
+## Evaluation
+
+Cases use the [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) dataset format:
+
+```bash
+skillevaluator tier1 ./skills/hands-on-coach --no-llm          # static checks, no API key
+skillevaluator tier3 validate ./skills/hands-on-coach --strict # dataset check, no API key
+skillevaluator tier3 evaluate ./skills/hands-on-coach          # with/without-skill runs; needs Docker and a provider key
 ```
 
 ---
